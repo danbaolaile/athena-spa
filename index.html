@@ -4,6 +4,15 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>雅典娜美容养生会所</title>
+
+<!-- PWA: Add to Home Screen -->
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="雅典娜美容养生">
+<link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><rect width='180' height='180' rx='36' fill='%236B9A82'/><text x='90' y='115' text-anchor='middle' font-size='100' font-family='serif'>💆</text></svg>">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#6B9A82">
+<link rel="manifest" href="data:application/json,{&quot;name&quot;:&quot;雅典娜美容养生会所&quot;,&quot;short_name&quot;:&quot;雅典娜&quot;,&quot;start_url&quot;:&quot;.&quot;,&quot;display&quot;:&quot;standalone&quot;,&quot;background_color&quot;:&quot;#FDFAF5&quot;,&quot;theme_color&quot;:&quot;#6B9A82&quot;,&quot;icons&quot;:[{&quot;src&quot;:&quot;data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='192' height='192'><rect width='192' height='192' rx='38' fill='%236B9A82'/><text x='96' y='122' text-anchor='middle' font-size='108' font-family='serif'>💆</text></svg>&quot;,&quot;sizes&quot;:&quot;192x192&quot;,&quot;type&quot;:&quot;image/svg+xml&quot;}]}">
 <style>
 /* ===== RESET & BASE ===== */
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
@@ -419,6 +428,31 @@ footer .brand{color:#fff;font-family:'Noto Serif SC',serif;font-size:16px;font-w
 </div>
 
 <script>
+// Show "Add to Home Screen" hint for first-time mobile visitors
+(function(){
+  if(window.navigator.standalone)return;
+  if(localStorage.getItem('athena_hint_shown'))return;
+  var ua=navigator.userAgent;
+  var isIOS=/iPhone|iPad|iPod/.test(ua);
+  var isAndroid=/Android/.test(ua);
+  if(!isIOS&&!isAndroid)return;
+
+  var hint=document.createElement('div');
+  hint.style.cssText='position:fixed;bottom:0;left:0;right:0;z-index:300;background:#2C241E;color:#fff;padding:16px 20px;font-size:13px;text-align:center;line-height:1.6;animation:fadeUp .4s ease';
+  if(isIOS){
+    hint.innerHTML='📱 点击底部 <b>分享按钮</b> → 往下滑 → <b>「添加到主屏幕」</b><br>下次就能像 App 一样打开啦';
+  }else{
+    hint.innerHTML='📱 点击右上角 <b>⋮</b> → <b>「添加到主屏幕」</b><br>一键直达，像 App 一样方便';
+  }
+  var close=document.createElement('button');
+  close.textContent='知道了';
+  close.style.cssText='display:block;margin:10px auto 0;background:#6B9A82;color:#fff;border:none;padding:6px 24px;border-radius:14px;font-size:13px;cursor:pointer';
+  close.onclick=function(){hint.remove();localStorage.setItem('athena_hint_shown','1')};
+  hint.appendChild(close);
+  document.body.appendChild(hint);
+  setTimeout(function(){hint.remove();localStorage.setItem('athena_hint_shown','1')},15000);
+})();
+</script>
 document.getElementById('bookingForm').addEventListener('submit', function(e){
   e.preventDefault();
   var fd = new FormData(this);
