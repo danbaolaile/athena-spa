@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>雅典娜美容养生会所</title>
+<style>
+/* ===== RESET & BASE ===== */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  font-family:'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif;
+  font-size:15px;line-height:1.7;color:#3C3328;
+  background:#FDFAF5;overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* ===== COLOR TOKENS ===== */
+:root{
+  --ink:#2C241E;
+  --wood:#5C4A3A;
+  --jade:#6B9A82;
+  --jade-light:#A8C9B9;
+  --gold:#C4956A;
+  --gold-light:#E8D5C0;
+  --cream:#FDFAF5;
+  --warm-bg:#F6F1E9;
+  --card:#FFFFFF;
+  --border:#E8E0D5;
+}
+
+/* ===== TYPOGRAPHY ===== */
+h1,h2,h3{font-family:'Noto Serif SC','STSong','SimSun',serif}
+.display{font-size:clamp(28px,5vw,40px);font-weight:700;color:var(--ink);letter-spacing:.04em}
+.section-title{font-size:clamp(22px,4vw,30px);font-weight:600;color:var(--ink)}
+.subtitle{font-size:13px;color:var(--gold);text-transform:uppercase;letter-spacing:.15em;font-weight:500}
+.body-text{font-size:14px;color:#5C4A3A;line-height:1.8}
+
+/* ===== LAYOUT ===== */
+.container{max-width:480px;margin:0 auto;padding:0 24px}
+section{padding:56px 0}
+.section-header{text-align:center;margin-bottom:40px}
+.section-header .subtitle{margin-bottom:8px}
+.section-header .section-title{margin-bottom:12px}
+
+/* ===== NAVIGATION ===== */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  background:rgba(253,250,245,.92);backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--border);
+  padding:14px 24px;display:flex;justify-content:space-between;align-items:center;
+}
+nav .logo{font-family:'Noto Serif SC',serif;font-size:18px;font-weight:700;color:var(--ink)}
+nav .logo span{color:var(--jade);font-size:13px;display:block;font-weight:400;letter-spacing:.08em}
+nav .cta-btn{
+  background:var(--jade);color:#fff;border:none;padding:8px 18px;
+  border-radius:20px;font-size:13px;font-weight:500;cursor:pointer;
+  transition:all .25s;letter-spacing:.04em;
+}
+nav .cta-btn:hover{background:#5A8773;transform:translateY(-1px)}
+
+/* ===== HERO ===== */
+.hero{
+  padding:120px 0 80px;text-align:center;
+  background:linear-gradient(180deg,var(--warm-bg) 0%,var(--cream) 100%);
+  position:relative;overflow:hidden;
+}
+.hero::before{
+  content:'';position:absolute;top:-60px;right:-40px;
+  width:200px;height:200px;border-radius:50%;
+  background:radial-gradient(circle,var(--jade-light) 0%,transparent 70%);
+  opacity:.3;
+}
+.hero::after{
+  content:'';position:absolute;bottom:-30px;left:-50px;
+  width:180px;height:180px;border-radius:50%;
+  background:radial-gradient(circle,var(--gold-light) 0%,transparent 70%);
+  opacity:.25;
+}
+.hero .container{position:relative;z-index:1}
+.hero .tag{
+  display:inline-block;background:rgba(107,154,130,.12);
+  color:var(--jade);font-size:12px;padding:4px 16px;
+  border-radius:20px;letter-spacing:.1em;font-weight:500;margin-bottom:20px;
+}
+.hero h1{font-size:clamp(32px,6vw,48px);margin-bottom:12px}
+.hero .since{
+  font-size:13px;color:var(--wood);letter-spacing:.06em;margin-bottom:24px;
+  font-family:'Noto Serif SC',serif;
+}
+.hero .intro{
+  font-size:15px;color:#6B5E53;max-width:320px;margin:0 auto 32px;line-height:1.8;
+}
+.hero .hero-cta{
+  display:inline-block;background:var(--jade);color:#fff;
+  padding:14px 36px;border-radius:28px;font-size:15px;font-weight:600;
+  text-decoration:none;letter-spacing:.04em;
+  box-shadow:0 4px 20px rgba(107,154,130,.3);
+  transition:all .3s;
+}
+.hero .hero-cta:hover{transform:translateY(-2px);box-shadow:0 6px 28px rgba(107,154,130,.4)}
+
+/* ===== ABOUT ===== */
+.about{background:var(--cream)}
+.about-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:32px}
+.stat-card{
+  background:var(--card);border-radius:16px;padding:24px 12px;text-align:center;
+  border:1px solid var(--border);
+}
+.stat-card .num{font-size:32px;font-weight:700;color:var(--gold);font-family:'Noto Serif SC',serif}
+.stat-card .label{font-size:12px;color:var(--wood);margin-top:4px}
+
+/* ===== SERVICES ===== */
+.services{background:var(--warm-bg)}
+.service-card{
+  background:var(--card);border-radius:16px;padding:28px 24px;margin-bottom:16px;
+  border:1px solid var(--border);transition:all .25s;
+}
+.service-card:hover{border-color:var(--jade-light);transform:translateY(-2px)}
+.service-card .svc-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px}
+.service-card h3{font-size:18px;color:var(--ink);font-weight:600}
+.service-card .price{font-size:20px;font-weight:700;color:var(--gold);white-space:nowrap}
+.service-card .price small{font-size:12px;font-weight:400;color:#999}
+.service-card .desc{font-size:13px;color:#7A6F66;line-height:1.6}
+.service-card .duration{display:inline-block;font-size:11px;color:var(--jade);margin-top:8px;background:rgba(107,154,130,.08);padding:2px 10px;border-radius:10px}
+
+/* ===== BOOKING ===== */
+.booking{background:var(--cream)}
+.booking-form{background:var(--card);border-radius:20px;padding:32px 24px;border:1px solid var(--border)}
+.form-group{margin-bottom:20px}
+.form-group label{
+  display:block;font-size:13px;font-weight:600;color:var(--wood);
+  margin-bottom:6px;letter-spacing:.02em;
+}
+.form-group input,.form-group select,.form-group textarea{
+  width:100%;padding:12px 16px;border:1.5px solid var(--border);
+  border-radius:12px;font-size:15px;font-family:inherit;color:var(--ink);
+  background:var(--cream);transition:border-color .25s;outline:none;
+}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{
+  border-color:var(--jade);background:#fff;
+}
+.form-group textarea{resize:vertical;min-height:80px}
+.submit-btn{
+  width:100%;padding:16px;background:var(--jade);color:#fff;
+  border:none;border-radius:14px;font-size:16px;font-weight:600;
+  cursor:pointer;letter-spacing:.04em;transition:all .25s;
+  box-shadow:0 4px 16px rgba(107,154,130,.25);
+}
+.submit-btn:hover{background:#5A8773;transform:translateY(-1px)}
+.submit-btn:active{transform:scale(.98)}
+
+/* Success Modal */
+.modal-overlay{
+  display:none;position:fixed;inset:0;z-index:200;
+  background:rgba(44,36,30,.6);backdrop-filter:blur(4px);
+  justify-content:center;align-items:center;padding:24px;
+}
+.modal-overlay.active{display:flex}
+.modal{
+  background:#fff;border-radius:24px;padding:40px 28px;text-align:center;max-width:360px;width:100%;
+}
+.modal .check{font-size:56px;margin-bottom:16px}
+.modal h3{font-family:'Noto Serif SC',serif;font-size:22px;margin-bottom:8px;color:var(--ink)}
+.modal p{font-size:14px;color:#7A6F66;margin-bottom:24px;line-height:1.6}
+.modal .close-btn{
+  display:inline-block;background:var(--jade);color:#fff;
+  padding:12px 32px;border-radius:24px;font-size:14px;font-weight:600;
+  border:none;cursor:pointer;
+}
+
+/* ===== LOCATION ===== */
+.location{background:var(--warm-bg)}
+.location-card{
+  background:var(--card);border-radius:20px;overflow:hidden;border:1px solid var(--border);
+}
+.location-info{padding:24px}
+.location-info .row{display:flex;align-items:flex-start;gap:12px;margin-bottom:16px}
+.location-info .icon{font-size:20px;flex-shrink:0;width:36px;height:36px;display:flex;align-items:center;justify-content:center;background:var(--warm-bg);border-radius:50%}
+.location-info .text{font-size:14px;color:var(--wood);line-height:1.6}
+.location-info .text strong{display:block;font-size:13px;color:var(--ink);margin-bottom:2px}
+.map-placeholder{
+  height:200px;background:linear-gradient(135deg,var(--jade-light) 0%,#D4E8DD 100%);
+  display:flex;align-items:center;justify-content:center;cursor:pointer;
+}
+.map-placeholder span{font-size:14px;color:var(--jade);font-weight:500}
+.qr-section{text-align:center;padding:32px 24px 0}
+.qr-section .qr-placeholder{width:120px;height:120px;margin:0 auto 12px;background:var(--warm-bg);border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:48px}
+
+/* ===== FOOTER ===== */
+footer{text-align:center;padding:40px 24px;background:var(--ink);color:rgba(255,255,255,.6);font-size:12px}
+footer .brand{color:#fff;font-family:'Noto Serif SC',serif;font-size:16px;font-weight:600;margin-bottom:4px}
+
+/* ===== RESPONSIVE ===== */
+@media(min-width:768px){
+  .container{max-width:600px}
+  .hero{padding:160px 0 100px}
+}
+
+/* ===== ANIMATIONS ===== */
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.animate{animation:fadeUp .6s ease forwards}
+</style>
+</head>
+<body>
+
+<!-- Navigation -->
+<nav>
+  <div class="logo">
+    雅典娜
+    <span>ATHRNA · 美容养生</span>
+  </div>
+  <a href="#booking" class="cta-btn">在线预约</a>
+</nav>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="container">
+    <div class="tag">· 私人美容养生会所 ·</div>
+    <h1 class="display">雅典娜</h1>
+    <p class="since">ATHRNA BEAUTY &amp; WELLNESS · 始于 2013</p>
+    <p class="intro">
+      隐匿于富阳城中的私人养生空间。<br>十一年专注一件事：<br>让每一位到来的你，由内而外，舒展如初。
+    </p>
+    <a href="#booking" class="hero-cta">预约体验 →</a>
+  </div>
+</section>
+
+<!-- About -->
+<section class="about">
+  <div class="container">
+    <div class="section-header">
+      <div class="subtitle">—— ABOUT ——</div>
+      <h2 class="section-title">十一年，只做熟人推荐</h2>
+      <p class="body-text" style="max-width:360px;margin:0 auto">
+        我们不临街，不广告，不开团购。<br>
+        靠的是每一位客户做完之后的一句"我朋友也想来"。<br>
+        因为相信：好的手法自己会说话。
+      </p>
+    </div>
+    <div class="about-stats">
+      <div class="stat-card">
+        <div class="num">11+</div>
+        <div class="label">年经营历史</div>
+      </div>
+      <div class="stat-card">
+        <div class="num">800+</div>
+        <div class="label">累计服务客户</div>
+      </div>
+      <div class="stat-card">
+        <div class="num">99%</div>
+        <div class="label">老客回头率</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Services -->
+<section class="services">
+  <div class="container">
+    <div class="section-header">
+      <div class="subtitle">—— SERVICES ——</div>
+      <h2 class="section-title">服务项目</h2>
+    </div>
+
+    <div class="service-card">
+      <div class="svc-header">
+        <h3>深层清洁 · 水润管理</h3>
+        <div class="price">¥198<small>/次</small></div>
+      </div>
+      <p class="desc">韩式超微气泡深层清洁 + 玻尿酸精华导入。适合毛孔粗大、油脂分泌旺盛、妆后残留困扰。</p>
+      <span class="duration">约 60 分钟</span>
+    </div>
+
+    <div class="service-card">
+      <div class="svc-header">
+        <h3>面部拨筋 · 玉石抗衰</h3>
+        <div class="price">¥268<small>/次</small></div>
+      </div>
+      <p class="desc">天然玉石刮痧板配合中医经络手法，提拉紧致、淡化法令纹。搭配玫瑰精油，温热舒緩。</p>
+      <span class="duration">约 75 分钟</span>
+    </div>
+
+    <div class="service-card">
+      <div class="svc-header">
+        <h3>肩颈疏通 · 经络调理</h3>
+        <div class="price">¥238<small>/次</small></div>
+      </div>
+      <p class="desc">古法推拿配合艾灸热敷，缓解肩颈僵硬、头晕头痛。久坐族、低头族首选。</p>
+      <span class="duration">约 60 分钟</span>
+    </div>
+
+    <div class="service-card">
+      <div class="svc-header">
+        <h3>全身SPA · 精油舒缓</h3>
+        <div class="price">¥398<small>/次</small></div>
+      </div>
+      <p class="desc">精选植物精油，瑞典式全身放松手法。从肩背到足底，让身体彻底松下来。</p>
+      <span class="duration">约 90 分钟</span>
+    </div>
+
+    <div class="service-card">
+      <div class="svc-header">
+        <h3>艾灸养生 · 温阳调理</h3>
+        <div class="price">¥168<small>/次</small></div>
+      </div>
+      <p class="desc">传统艾灸温经散寒，针对寒湿体质、手脚冰凉、痛经、脾胃虚寒。四季皆宜。</p>
+      <span class="duration">约 45 分钟</span>
+    </div>
+  </div>
+</section>
+
+<!-- Booking -->
+<section class="booking" id="booking">
+  <div class="container">
+    <div class="section-header">
+      <div class="subtitle">—— BOOKING ——</div>
+      <h2 class="section-title">在线预约</h2>
+      <p class="body-text" style="max-width:320px;margin:0 auto">
+        填写以下信息，我们会通过微信与您确认预约时间
+      </p>
+    </div>
+
+    <form class="booking-form" id="bookingForm">
+      <div class="form-group">
+        <label>您的称呼 *</label>
+        <input type="text" name="name" placeholder="如：王女士" required>
+      </div>
+      <div class="form-group">
+        <label>手机号码 *</label>
+        <input type="tel" name="phone" placeholder="方便我们联系您确认时间" required>
+      </div>
+      <div class="form-group">
+        <label>期望项目</label>
+        <select name="service">
+          <option value="">请选择（可选）</option>
+          <option>深层清洁 · 水润管理</option>
+          <option>面部拨筋 · 玉石抗衰</option>
+          <option>肩颈疏通 · 经络调理</option>
+          <option>全身SPA · 精油舒缓</option>
+          <option>艾灸养生 · 温阳调理</option>
+          <option>到店再选</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>期望时间</label>
+        <input type="text" name="time" placeholder="如：本周六下午、6月15日上午">
+      </div>
+      <div class="form-group">
+        <label>备注</label>
+        <textarea name="note" placeholder="如有特殊需求或过敏史请在此说明"></textarea>
+      </div>
+      <button type="submit" class="submit-btn">提交预约</button>
+    </form>
+  </div>
+</section>
+
+<!-- Location -->
+<section class="location">
+  <div class="container">
+    <div class="section-header">
+      <div class="subtitle">—— FIND US ——</div>
+      <h2 class="section-title">门店信息</h2>
+    </div>
+
+    <div class="location-card">
+      <a href="https://uri.amap.com/marker?position=119.96,30.05&name=雅典娜美容养生会所" target="_blank" class="map-placeholder">
+        <span>📍 点击打开地图导航</span>
+      </a>
+      <div class="location-info">
+        <div class="row">
+          <div class="icon">📍</div>
+          <div class="text">
+            <strong>门店地址</strong>
+            杭州市富阳区（预约后发送详细地址）
+          </div>
+        </div>
+        <div class="row">
+          <div class="icon">🕐</div>
+          <div class="text">
+            <strong>营业时间</strong>
+            周一至周日 9:00 – 21:00（纯预约制，请提前一天预约）
+          </div>
+        </div>
+        <div class="row">
+          <div class="icon">📞</div>
+          <div class="text">
+            <strong>联系电话</strong>
+            <a href="tel:">点击拨打</a>（预约后获取）
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="qr-section">
+      <div class="qr-placeholder">📱</div>
+      <p class="body-text" style="text-align:center">
+        扫码添加微信<br>
+        <small style="color:#999">预约咨询 · 了解更多</small>
+      </p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="brand">雅典娜 · ATHRNA</div>
+  私人美容养生会所 · 杭州富阳<br>
+  © 2025 雅典娜美容养生会所
+</footer>
+
+<!-- Success Modal -->
+<div class="modal-overlay" id="successModal">
+  <div class="modal">
+    <div class="check">✨</div>
+    <h3>预约已提交</h3>
+    <p>我们会尽快通过微信与您联系，确认具体时间。请留意微信好友申请。</p>
+    <button class="close-btn" onclick="document.getElementById('successModal').classList.remove('active')">好的</button>
+  </div>
+</div>
+
+<script>
+document.getElementById('bookingForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  var fd = new FormData(this);
+  var data = {};
+  fd.forEach(function(v,k){data[k]=v});
+
+  // For now, show success. In production, send to a webhook or form service.
+  console.log('Booking:', data);
+  document.getElementById('successModal').classList.add('active');
+  this.reset();
+});
+</script>
+
+</body>
+</html>
